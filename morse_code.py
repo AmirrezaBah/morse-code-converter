@@ -46,7 +46,7 @@ def morse_coder_decoder():
     if request == 'C':
         reversed_morse_dictionary = {key: value for value, key in morse_dictionary.items()}
         message = input("Please Enter the Message that You Wish Morse-Coded: ").upper()
-        proces_continue = char_finder_translator(msg=message, dictionary=reversed_morse_dictionary)
+        proces_continue = char_finder_translator(msg=message, dictionary=reversed_morse_dictionary, mtd='encode')
         if proces_continue[0]:
             return print(f"Encoding Complete\n"
                          f"Original Message: {message}\n"
@@ -56,7 +56,7 @@ def morse_coder_decoder():
                          f'Reloading'), morse_coder_decoder()
     elif request == 'D':
         message = input("Please Enter the Message that You Wish Decoded: ").split()
-        proces_continue = char_finder_translator(msg=message, dictionary=morse_dictionary)
+        proces_continue = char_finder_translator(msg=message, dictionary=morse_dictionary, mtd='decode')
         if proces_continue[0]:
             return print(f'Message Decoded.\n'
                          f'Original Message: {message}\n'
@@ -68,12 +68,15 @@ def morse_coder_decoder():
     else:
         return print("Have a Nice Day!")
 
-def char_finder_translator(msg, dictionary):
+def char_finder_translator(msg, dictionary, mtd):
     new_msg = ''
     not_found_chars = []
     for char in msg:
         if char in dictionary:
-            new_msg += (dictionary[char] + ' ')
+            if mtd == 'encode':
+                new_msg += (dictionary[char] + ' ')
+            elif mtd == 'decode':
+                new_msg += dictionary[char]
         else:
             not_found_chars.append(char)
     if not not_found_chars:
