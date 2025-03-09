@@ -47,11 +47,19 @@ def morse_coder_decoder():
         reversed_morse_dictionary = {key: value for value, key in morse_dictionary.items()}
         message = input("Please Enter the Message that You Wish Morse-Coded: ").upper()
         encoded_message = ''
+        not_found_chars = []
         for character in message:
-            encoded_message += (reversed_morse_dictionary[character] + ' ')
-        return print(f"Encoding Complete\n"
-                     f"Original Message: {message}\n"
-                     f"Morse Coded: {encoded_message}"), morse_coder_decoder()
+            if character in reversed_morse_dictionary:
+                encoded_message += (reversed_morse_dictionary[character] + ' ')
+            else:
+                not_found_chars.append(character)
+        if not not_found_chars:
+            return print(f"Encoding Complete\n"
+                         f"Original Message: {message}\n"
+                         f"Morse Coded: {encoded_message}"), morse_coder_decoder()
+        else:
+            return print(f'Character(s) {not_found_chars} Not Found in the Dictionary.\n'
+                         f'Reloading'), morse_coder_decoder()
     elif request == 'D':
         message = input("Please Enter the Message that You Wish Decoded: ").split()
         decoded_message = ''
@@ -62,6 +70,3 @@ def morse_coder_decoder():
                      f'Decoded Message: {decoded_message}'), morse_coder_decoder()
     else:
         return print("Have a Nice Day!")
-
-
-def not_found_chars(dictionary, chars):
